@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 
 import { getApps, initializeApp, cert, type App } from "firebase-admin/app";
 import { getAuth } from "firebase-admin/auth";
-import { getFirestore } from "firebase-admin/firestore";
+import { getFirestore, type Firestore } from "firebase-admin/firestore";
 
 /**
  * Server-only Firebase Admin SDK.
@@ -60,8 +60,30 @@ function getAdminApp(): App {
   );
 }
 
-export const adminAuth = getAuth(getAdminApp());
-export const adminDb = getFirestore(getAdminApp());
+/**
+ * Firestore, pas opgestart bij het eerste echte gebruik.
+ *
+ * Hier stond `getFirestore(getAdminApp())` direct bij het laden. `next build`
+ * laadt elke API-route om de pagina's te verzamelen, en had daardoor een echte
+ * servicesleutel nodig om te kunnen bouwen. Sinds de productiebuild in CI zit
+ * (20 september 2026) faalde daarom élke pull request, en brandde de Builder
+ * zijn drie herstelpogingen op aan een fout die niet in zijn werk zat. CI
+ * krijgt bewust geen geheimen; dus mag laden er geen vragen.
+ *
+ * Ontbreekt de sleutel in de draaiende app, dan komt dezelfde foutmelding als
+ * voorheen, maar bij het eerste verzoek in plaats van bij het laden.
+ */
+let firestore: Firestore | null = null;
+
+export const adminDb: Firestore = new Proxy({} as Firestore, {
+  get(_target, property) {
+    firestore ??= getFirestore(getAdminApp());
+
+    // Methoden vastmaken aan de echte instantie: de SDK gebruikt intern `this`.
+    const value: unknown = Reflect.get(firestore, property, firestore);
+    return typeof value === "function" ? value.bind(firestore) : value;
+  },
+});
 
 export async function verifyIdToken(authorizationHeader: string | null) {
   const token = authorizationHeader?.replace(/^Bearer\s+/i, "").trim();
@@ -70,5 +92,5 @@ export async function verifyIdToken(authorizationHeader: string | null) {
     throw new Error("Geen geldig sessietoken meegestuurd.");
   }
 
-  return adminAuth.verifyIdToken(token);
+  return getAuth(getAdminApp()).verifyIdToken(token);
 }

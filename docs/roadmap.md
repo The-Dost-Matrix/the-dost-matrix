@@ -1637,6 +1637,22 @@ verliezen.
   breed scherm. De standen op het bord verversen bij het laden en na een eigen
   handeling, niet vanzelf.
 
+### CI-reparatie: productiebuild zonder servicesleutel — 30 december 2026
+De productiebuild die op 20 september aan CI werd toegevoegd, faalde op elke
+pull request: `src/core/firebase/admin.ts` eiste bij het laden al een
+servicesleutel, en CI krijgt die bewust niet. Missie "Wachttijd op
+eigenaarsantwoord berekenen" (PR #68) verbruikte daardoor haar drie
+herstelpogingen aan een fout die niet in haar werk zat.
+
+- Firebase start nu pas bij het eerste gebruik. `.github/workflows/ci.yml` is
+  niet gewijzigd en er is geen geheim naar CI gegaan.
+- `parsePlannedPaths` weigert onmogelijke bestandsnamen. PR #68 bevatte een
+  bestand "SAMENVATTING:", dat `git pull` op Windows zou laten vastlopen.
+- Les: de buildcontrole is destijds toegevoegd zonder haar één keer te draaien
+  met precies de omgeving van CI.
+- Nog open: een CI-fout die niet door de missie komt, kost nog steeds
+  herstelpogingen.
+
 ## Voorgestelde volgende stappen
 
 Stap 12 t/m 14 (oorspronkelijk 9 t/m 14; 9, 10 en 11 staan inmiddels hierboven

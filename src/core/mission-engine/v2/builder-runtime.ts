@@ -401,6 +401,9 @@ interface BuilderPlan {
   planSummary: string;
 }
 
+/** Tekens die Windows in een bestandsnaam weigert. */
+const INVALID_PATH_CHARACTERS = /[<>:"|?*\\]/;
+
 /**
  * Leest de door de Builder genoemde bestandslijst uit en maakt er een
  * schone, unieke lijst paden van.
@@ -413,7 +416,7 @@ interface BuilderPlan {
  * bestond het bestand nog niet (geen sha nodig), bij de tweede wel (sha
  * verplicht), maar de sha die was opgehaald vóór het schrijven was leeg.
  *
- * Twee dingen worden hier daarom gedaan, in deze volgorde:
+ * Drie dingen worden hier daarom gedaan, in deze volgorde:
  *
  * 1. Normaliseren. "./x", "/x" en "x" zijn hetzelfde bestand; zonder dit zou
  *    ontdubbelen ze als drie verschillende paden zien en het probleem
@@ -421,6 +424,11 @@ interface BuilderPlan {
  * 2. Ontdubbelen, met behoud van de oorspronkelijke volgorde — die volgorde
  *    bepaalt verderop welk bestand eerst geschreven wordt, en dat is niet
  *    willekeurig (niet-testbestanden gaan bewust vóór testbestanden).
+ *
+ * 3. Onmogelijke bestandsnamen weggooien. In pull request #68 liet de Builder
+ *    de BESTANDEN-regel leeg, waarna de regel eronder als pad werd gelezen en
+ *    er een bestand "SAMENVATTING:" werd gecommit. Windows weigert zo'n naam,
+ *    dus na het mergen zou `git pull` op de pc van de eigenaar vastlopen.
  *
  * De begrenzing op MAX_FILES_PER_ASSIGNMENT gebeurt pas ná het ontdubbelen:
  * anders zou een lijst met duplicaten onbedoeld minder échte bestanden
@@ -438,6 +446,7 @@ export function parsePlannedPaths(bestandenLine: string): string[] {
       .replace(/\/{2,}/g, "/");
 
     if (normalized.length === 0 || seen.has(normalized)) continue;
+    if (INVALID_PATH_CHARACTERS.test(normalized)) continue;
 
     seen.add(normalized);
     paths.push(normalized);
