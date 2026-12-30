@@ -90,95 +90,97 @@ export function OfficeRoom() {
   return (
     <div className="office">
       <div className="office-stage" inert={drawer !== null}>
-        <div className={showHints ? "office-room office-room--hints" : "office-room"}>
-          <Image
-            alt="Het Old English-kantoor van The Dost Matrix, met zes bureaus rond de vergadertafel"
-            className="office-art"
-            fill
-            priority
-            sizes="(max-width: 900px) 100vw, 1500px"
-            src="/office/kantoor.webp"
-          />
+        <div className="office-view">
+          <div className={showHints ? "office-room office-room--hints" : "office-room"}>
+            <Image
+              alt="Het Old English-kantoor van The Dost Matrix, met zes bureaus rond de vergadertafel"
+              className="office-art"
+              fill
+              priority
+              sizes="(max-width: 900px) 100vw, 90vw"
+              src="/office/kantoor.webp"
+            />
 
-          {desks.map((desk) => (
+            {desks.map((desk) => (
+              <button
+                aria-label={`${desk.name}: ${desk.task}. ${desk.status.text}`}
+                className={`office-spot office-spot--${desk.id}`}
+                key={desk.id}
+                onClick={() => openDesk(desk)}
+                type="button"
+              >
+                <span className="office-spot-hint">
+                  <b>{desk.task}</b>
+                  {desk.status.text}
+                </span>
+              </button>
+            ))}
+
+            {desks.map((desk) => (
+              <span
+                aria-hidden="true"
+                className={`office-plate office-plate--${desk.id} office-lamp--${desk.status.lamp.toLowerCase()}`}
+                key={desk.id}
+              >
+                <i>{LAMP_ICON[desk.status.lamp]}</i>
+                {desk.name}
+              </span>
+            ))}
+
             <button
-              aria-label={`${desk.name}: ${desk.task}. ${desk.status.text}`}
-              className={`office-spot office-spot--${desk.id}`}
-              key={desk.id}
-              onClick={() => openDesk(desk)}
+              aria-label="Missiebord: uitvoering en alle recente missies"
+              className="office-screen"
+              onClick={() => setDrawer("missions")}
+              type="button"
+            >
+              {loadingMissions ? (
+                <span className="office-screen-title">Missies worden geladen...</span>
+              ) : !mission ? (
+                <span className="office-screen-title">
+                  {error ? "Missies niet beschikbaar" : "Nog geen missie"}
+                </span>
+              ) : (
+                <>
+                  <span className="office-screen-status">{missionStatusLabel(mission.status)}</span>
+                  <span className="office-screen-title">{mission.title}</span>
+                  <span className="office-screen-phases">
+                    {deriveMissionPhases(mission).map((phase) => (
+                      <span
+                        className={`office-phase office-phase--${phase.state.toLowerCase()}`}
+                        key={phase.id}
+                      >
+                        <i aria-hidden="true">{PHASE_ICON[phase.state]}</i>
+                        {phase.label}
+                      </span>
+                    ))}
+                  </span>
+                </>
+              )}
+            </button>
+
+            <button
+              aria-label="Vergadertafel: vraag de Raad"
+              className="office-spot office-spot--table"
+              onClick={() => setDrawer("council")}
               type="button"
             >
               <span className="office-spot-hint">
-                <b>{desk.task}</b>
-                {desk.status.text}
+                <b>Vergadertafel</b>
+                Vraag de Raad
               </span>
             </button>
-          ))}
 
-          {desks.map((desk) => (
-            <span
-              aria-hidden="true"
-              className={`office-plate office-plate--${desk.id} office-lamp--${desk.status.lamp.toLowerCase()}`}
-              key={desk.id}
+            <Link
+              aria-label="Boekenkast: Second Brain"
+              className="office-spot office-spot--books"
+              href="/dashboard/second-brain"
             >
-              <i>{LAMP_ICON[desk.status.lamp]}</i>
-              {desk.name}
-            </span>
-          ))}
-
-          <button
-            aria-label="Missiebord: uitvoering en alle recente missies"
-            className="office-screen"
-            onClick={() => setDrawer("missions")}
-            type="button"
-          >
-            {loadingMissions ? (
-              <span className="office-screen-title">Missies worden geladen...</span>
-            ) : !mission ? (
-              <span className="office-screen-title">
-                {error ? "Missies niet beschikbaar" : "Nog geen missie"}
+              <span className="office-spot-hint">
+                <b>Boekenkast</b>
+                Second Brain
               </span>
-            ) : (
-              <>
-                <span className="office-screen-status">{missionStatusLabel(mission.status)}</span>
-                <span className="office-screen-title">{mission.title}</span>
-                <span className="office-screen-phases">
-                  {deriveMissionPhases(mission).map((phase) => (
-                    <span
-                      className={`office-phase office-phase--${phase.state.toLowerCase()}`}
-                      key={phase.id}
-                    >
-                      <i aria-hidden="true">{PHASE_ICON[phase.state]}</i>
-                      {phase.label}
-                    </span>
-                  ))}
-                </span>
-              </>
-            )}
-          </button>
-
-          <button
-            aria-label="Vergadertafel: vraag de Raad"
-            className="office-spot office-spot--table"
-            onClick={() => setDrawer("council")}
-            type="button"
-          >
-            <span className="office-spot-hint">
-              <b>Vergadertafel</b>
-              Vraag de Raad
-            </span>
-          </button>
-
-          <Link
-            aria-label="Boekenkast: Second Brain"
-            className="office-spot office-spot--books"
-            href="/dashboard/second-brain"
-          >
-            <span className="office-spot-hint">
-              <b>Boekenkast</b>
-              Second Brain
-            </span>
-          </Link>
+            </Link>
+          </div>
         </div>
 
         {error && (

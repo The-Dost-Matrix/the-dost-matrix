@@ -4,14 +4,11 @@
 
 .office { position: relative; }
 
-.office-stage {
-  /* Zo groot als past zonder te scrollen: topbar, voet, marges en knoppenbalk
-     nemen samen zo'n 220px in. */
-  width: min(100%, calc((100dvh - 220px) * 1.6));
-  min-width: min(100%, 760px);
-  margin: 0 auto;
-}
-
+/*
+  Kamer in drie lagen: .office-stage is het vlak, .office-view het raam erop
+  en .office-room de tekening. De basis hieronder is telefoon en tablet;
+  op een breed scherm vult de tekening het hele vlak (zie onderaan).
+*/
 .office-room {
   position: relative;
   container-type: inline-size;
@@ -279,7 +276,6 @@
 /* ---- Telefoon en tablet: de kamer als kop, de bureaus als lijst ---- */
 
 @media (max-width: 900px) {
-  .office-stage { width: 100%; min-width: 0; }
   .office-spot { display: none; }
   .office-bar-hints { display: none; }
 
@@ -310,6 +306,104 @@
   .office-drawer .dm-chat-input-row { flex-wrap: wrap; }
   .office-drawer .dm-chat-input { flex: 1 1 100%; }
   .office-drawer .dm-chat-council { margin-right: auto; }
+}
+
+/* ---- Laptop en groter: het kantoor vult alles naast de zijbalk ---- */
+
+@media (min-width: 901px) {
+  .matrix-main:has(.office) { height: 100dvh; min-height: 520px; }
+  .matrix-main:has(.office) .matrix-footer { display: none; }
+  .matrix-main:has(.office) .matrix-topbar { flex: 0 0 auto; }
+
+  .matrix-content-grid:has(.office) {
+    display: grid;
+    flex: 1 1 0;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    min-height: 0;
+    padding: 0;
+  }
+
+  .matrix-workspace:has(.office) {
+    display: grid;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .office, .office-stage { min-width: 0; min-height: 0; height: 100%; }
+  .office-stage { position: relative; }
+
+  .office-view {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    container: office-view / size;
+  }
+
+  /* Alleen zichtbaar op een extreem breed of juist smal venster. */
+  .office-view::before {
+    position: absolute;
+    inset: -40px;
+    background: url("/office/kantoor.webp") center / cover;
+    content: "";
+    filter: blur(22px) brightness(.4);
+  }
+
+  /*
+    De tekening is 1,6 keer zo breed als hoog en een laptopscherm is breder.
+    Hij krijgt daarom de volle breedte, en wat boven en onder uitsteekt valt
+    weg. Nooit uitrekken: dan worden de mensen dik.
+
+    --over is hoeveel hij uitsteekt (positief) of tekortkomt (negatief).
+    Breder dan 2,1 keer de hoogte groeit hij niet verder, want dan zouden
+    bureaus buiten beeld vallen.
+  */
+  .office-room {
+    --w: min(100cqw, 210cqh);
+    --over: calc(var(--w) / 1.6 - 100cqh);
+    position: absolute;
+    top: calc(max(0px, var(--over) * -.5) - var(--crop-top, 0px));
+    left: calc((100cqw - var(--w)) / 2);
+    width: var(--w);
+    border: 0;
+    border-radius: 0;
+  }
+
+  /* Het geschilderde naambord zit in de bovenste 8%. Snijden we weinig weg,
+     dan alleen onderaan; anders verdwijnt het bord in één keer helemaal, zodat
+     er nooit een half bord staat. De zijbalk toont hetzelfde bord. */
+  @container office-view (min-aspect-ratio: 182 / 100) {
+    .office-room {
+      --crop-top: max(calc(var(--w) / 1.6 * .084), calc(var(--over) * .45));
+    }
+  }
+
+  .office-bar {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding: 26px 16px 14px;
+    background: linear-gradient(transparent, rgba(6, 20, 16, .8));
+    pointer-events: none;
+  }
+
+  .office-bar > * { background: #12342df2; pointer-events: auto; }
+
+  .office-error {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    width: max-content;
+    max-width: 80%;
+    margin: 0;
+    padding: 10px 16px;
+    transform: translateX(-50%);
+    border: 1px solid var(--red);
+    border-radius: 8px;
+    background: #2a1512f2;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
