@@ -1612,6 +1612,47 @@ Momenteel geen openstaande restpunten (de laatste twee, uit PR #64, zijn op
 18 september 2026 afgerond — zie de secties over stap 20 en over het
 QA-gereedschap hierboven).
 
+## Gebouwd, wacht op live bevestiging door Elroy
+
+### Old English-kantoor als voordeur — 29 december 2026
+Ontwerp: `Dost_Matrix_Office.html` (brainstorm met ChatGPT). Elroy vroeg om de
+bestaande versie in dat jasje, zonder functies, opdrachten of status te
+verliezen.
+
+- `/dashboard` toont het kantoor. De klassieke weergave met drie kolommen staat
+  op `/dashboard/command-center`, met dezelfde panelen.
+- Klikplekken openen bestaande panelen: Director en vergadertafel de chat (één
+  exemplaar, zodat een getypt bericht blijft staan), Builder een nieuwe missie,
+  QA de missievoortgang, het bord de uitvoering en recente missies, de
+  boekenkast het Second Brain.
+- De geschilderde lampjes en grafieken zijn afgedekt met de echte stand
+  (`src/domains/office/office-status.ts`). Calculator, Finance en Planner staan
+  als "Nog niet in dienst" tot ze echt gebouwd zijn.
+- Kleuren en lettertype zijn in de hele app aangepast. Er is niets gewijzigd in
+  `src/core`, `src/app/api` of de Firestore-regels.
+- Gevonden en hersteld: het paneel Missievoortgang kreeg nooit een missie door
+  en stond altijd op "GEEN MISSIE"; de zijbalk verdween op een telefoon niet,
+  omdat de regel daarvoor werd overschreven.
+- Nog niet gedaan: de klassieke weergave heeft vaste kolommen en past pas op een
+  breed scherm. De standen op het bord verversen bij het laden en na een eigen
+  handeling, niet vanzelf.
+
+### CI-reparatie: productiebuild zonder servicesleutel — 30 december 2026
+De productiebuild die op 20 september aan CI werd toegevoegd, faalde op elke
+pull request: `src/core/firebase/admin.ts` eiste bij het laden al een
+servicesleutel, en CI krijgt die bewust niet. Missie "Wachttijd op
+eigenaarsantwoord berekenen" (PR #68) verbruikte daardoor haar drie
+herstelpogingen aan een fout die niet in haar werk zat.
+
+- Firebase start nu pas bij het eerste gebruik. `.github/workflows/ci.yml` is
+  niet gewijzigd en er is geen geheim naar CI gegaan.
+- `parsePlannedPaths` weigert onmogelijke bestandsnamen. PR #68 bevatte een
+  bestand "SAMENVATTING:", dat `git pull` op Windows zou laten vastlopen.
+- Les: de buildcontrole is destijds toegevoegd zonder haar één keer te draaien
+  met precies de omgeving van CI.
+- Nog open: een CI-fout die niet door de missie komt, kost nog steeds
+  herstelpogingen.
+
 ## Voorgestelde volgende stappen
 
 Stap 12 t/m 14 (oorspronkelijk 9 t/m 14; 9, 10 en 11 staan inmiddels hierboven

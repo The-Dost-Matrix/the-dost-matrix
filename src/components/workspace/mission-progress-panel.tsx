@@ -1,7 +1,7 @@
 "use client";
 
 import { deriveMissionPhases, type MissionPhaseState } from "@/core/mission-engine/v2/mission-progress";
-import type { MissionV2 } from "@/core/mission-engine/v2/mission";
+import { useMissionEngine } from "@/domains/missions/mission-engine-store";
 
 /**
  * Missievoortgang volgens hoofdstuk 8 van het functioneel ontwerp, maar
@@ -21,6 +21,10 @@ import type { MissionV2 } from "@/core/mission-engine/v2/mission";
  * vastgesteld óf een CI-logboek daadwerkelijk in een herstelopdracht zat, of
  * dat de Builder de fout zelf uit het bestand afleidde. Nieuwste toewijzing
  * eerst, zodat de actuele opdracht altijd zonder scrollen zichtbaar is.
+ *
+ * De missie komt, net als bij de andere panelen, uit useMissionEngine(). Dit
+ * paneel verwachtte haar eerder als prop, maar geen enkele pagina gaf die
+ * door — het stond daardoor altijd op "GEEN MISSIE".
  */
 
 const STATE_ICON: Record<MissionPhaseState, string> = {
@@ -34,11 +38,9 @@ function stateModifier(state: MissionPhaseState): string {
   return `mev2-phase--${state.toLowerCase()}`;
 }
 
-export interface MissionProgressPanelProps {
-  mission?: MissionV2 | null;
-}
+export function MissionProgressPanel() {
+  const { mission } = useMissionEngine();
 
-export function MissionProgressPanel({ mission }: MissionProgressPanelProps) {
   if (!mission) {
     return (
       <section className="matrix-hud-panel mev2-progress">
@@ -48,7 +50,7 @@ export function MissionProgressPanel({ mission }: MissionProgressPanelProps) {
         </div>
 
         <p className="matrix-status-empty">
-          Kies links een missie, of maak er een aan om de voortgang te volgen.
+          Kies een missie, of maak er een aan om de voortgang te volgen.
         </p>
       </section>
     );

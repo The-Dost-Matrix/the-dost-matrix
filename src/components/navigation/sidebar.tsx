@@ -45,25 +45,18 @@ export function Sidebar() {
   return (
     <aside className="matrix-sidebar">
       {/*
-        Het echte logo, aangeleverd door de eigenaar. Hier stond eerder een
-        ruitje ◇ met daarnaast de teksten "THE DOST MATRIX" en "AI OPERATING
-        SYSTEM"; die staan allebei al in de afbeelding zelf, dus ze zijn
-        weggehaald in plaats van dubbel getoond.
-
-        Breedte en hoogte zijn de werkelijke afmetingen van het bestand
-        (432×290). Next.js gebruikt die verhouding om ruimte te reserveren
-        vóórdat de afbeelding geladen is, zodat de navigatie eronder niet
-        verspringt; de zichtbare grootte wordt in globals.css bepaald
-        (.matrix-brand-logo).
+        Het naambord uit het kantoor zelf. Het eerdere neonlogo staat nog in
+        public/logo-dost-matrix.png; terugzetten is alleen src, breedte en
+        hoogte hieronder wijzigen.
       */}
       <div className="matrix-brand">
         <Image
           alt="The Dost Matrix"
           className="matrix-brand-logo"
-          height={290}
+          height={67}
           priority
-          src="/logo-dost-matrix.png"
-          width={432}
+          src="/office/naambord.webp"
+          width={346}
         />
       </div>
 

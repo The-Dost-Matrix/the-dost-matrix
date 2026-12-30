@@ -92,8 +92,8 @@
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: var(--green, #52c59d);
-  color: #04120d;
+  background: var(--cyan);
+  color: #091713;
   font-size: 0.8rem;
   font-weight: 900;
   /* De avatar hoort bij de eerste regel van de bubbel, niet bij het midden. */
@@ -202,8 +202,8 @@
   padding: 0;
   border: none;
   border-radius: 50%;
-  background: var(--green, #52c59d);
-  color: #04120d;
+  background: var(--cyan);
+  color: #091713;
   cursor: pointer;
 }
 

@@ -27,13 +27,13 @@
   padding: 10px 14px;
   font-size: 0.9rem;
   border-radius: 999px;
-  border: 1px solid var(--line, rgba(98, 237, 189, .20));
-  background: rgba(4, 18, 13, .65);
-  color: var(--text, #eafff4);
+  border: 1px solid var(--line, rgba(201, 161, 90, .20));
+  background: rgba(9, 23, 19, .65);
+  color: var(--text, #f6ebcf);
 }
 
 .sb-search input::placeholder {
-  color: var(--muted, #8fb3a3);
+  color: var(--muted, #c3b894);
 }
 
 /* Eén rij per soort filter, met de naam van die soort ervoor. Zonder dat
@@ -57,7 +57,7 @@
   font-weight: 900;
   letter-spacing: .12em;
   text-transform: uppercase;
-  color: var(--muted, #8fb3a3);
+  color: var(--muted, #c3b894);
   margin-right: 4px;
   min-width: 74px;
 }
@@ -66,23 +66,23 @@
   padding: 4px 10px;
   font-size: 0.7rem;
   border-radius: 999px;
-  border: 1px solid var(--line, rgba(98, 237, 189, .20));
+  border: 1px solid var(--line, rgba(201, 161, 90, .20));
   background: transparent;
-  color: var(--muted, #8fb3a3);
+  color: var(--muted, #c3b894);
   cursor: pointer;
 }
 
 .sb-chip:hover {
-  color: var(--text, #eafff4);
-  border-color: var(--cyan, #66f7c5);
+  color: var(--text, #f6ebcf);
+  border-color: var(--cyan, #c79d56);
 }
 
 /* Aangezet: de enige plek waar dit scherm nadruk gebruikt, zodat in één blik
    te zien is waarop je aan het filteren bent. */
 .sb-chip--on {
-  color: var(--bg, #030c08);
-  background: var(--cyan, #66f7c5);
-  border-color: var(--cyan, #66f7c5);
+  color: var(--bg, #07120f);
+  background: var(--cyan, #c79d56);
+  border-color: var(--cyan, #c79d56);
   font-weight: 700;
 }
 
@@ -97,19 +97,19 @@
   padding: 3px 10px;
   font-size: 0.7rem;
   border-radius: 999px;
-  border: 1px solid var(--line, rgba(98, 237, 189, .20));
-  background: rgba(4, 18, 13, .65);
-  color: var(--text, #eafff4);
+  border: 1px solid var(--line, rgba(201, 161, 90, .20));
+  background: rgba(9, 23, 19, .65);
+  color: var(--text, #f6ebcf);
   width: 150px;
 }
 
 .sb-facet-search::placeholder {
-  color: var(--muted, #8fb3a3);
+  color: var(--muted, #c3b894);
 }
 
 .sb-facet-empty {
   font-size: 0.7rem;
-  color: var(--muted, #8fb3a3);
+  color: var(--muted, #c3b894);
   font-style: italic;
 }
 
@@ -124,22 +124,22 @@
   align-items: baseline;
   gap: 12px;
   font-size: 0.75rem;
-  color: var(--muted, #8fb3a3);
+  color: var(--muted, #c3b894);
 }
 
 .sb-clear {
   padding: 3px 10px;
   font-size: 0.7rem;
   background: transparent;
-  border: 1px solid var(--line, rgba(98, 237, 189, .20));
+  border: 1px solid var(--line, rgba(201, 161, 90, .20));
   border-radius: 4px;
-  color: var(--muted, #8fb3a3);
+  color: var(--muted, #c3b894);
   cursor: pointer;
 }
 
 .sb-clear:hover:not(:disabled) {
-  color: var(--cyan, #66f7c5);
-  border-color: var(--cyan, #66f7c5);
+  color: var(--cyan, #c79d56);
+  border-color: var(--cyan, #c79d56);
 }
 
 .sb-clear:disabled {
@@ -166,7 +166,7 @@
   font-weight: 900;
   letter-spacing: .1em;
   text-transform: uppercase;
-  color: var(--cyan, #66f7c5);
+  color: var(--cyan, #c79d56);
   white-space: nowrap;
 }
 
@@ -186,8 +186,8 @@
   font-size: 0.62rem;
   padding: 2px 8px;
   border-radius: 999px;
-  border: 1px solid var(--line, rgba(98, 237, 189, .20));
-  color: var(--muted, #8fb3a3);
+  border: 1px solid var(--line, rgba(201, 161, 90, .20));
+  color: var(--muted, #c3b894);
 }
 
 /* Op een telefoon is een rij knoppen naast een label te krap; daar mag het

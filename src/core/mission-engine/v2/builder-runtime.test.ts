@@ -150,6 +150,12 @@ describe("parsePlannedPaths", () => {
     expect(parsePlannedPaths(line)).toEqual(["src/a0.ts", "src/a1.ts", "src/a2.ts"]);
   });
 
+  it("maakt nooit een bestand van een label uit het antwoordformaat", () => {
+    // Live gebeurd in pull request #68, bij een lege BESTANDEN-regel.
+    expect(parsePlannedPaths("SAMENVATTING:")).toEqual([]);
+    expect(parsePlannedPaths("src/a.ts, SAMENVATTING:")).toEqual(["src/a.ts"]);
+  });
+
   it("geeft een lege lijst bij een lege regel", () => {
     expect(parsePlannedPaths("")).toEqual([]);
   });

@@ -1,0 +1,411 @@
+/* Het kantoor: één afbeelding met daaroverheen echte, klikbare bediening.
+   Alle posities zijn percentages van de afbeelding, en alle tekst op de
+   afbeelding schaalt mee via cqw. */
+
+.office { position: relative; }
+
+/*
+  Kamer in drie lagen: .office-stage is het vlak, .office-view het raam erop
+  en .office-room de tekening. De basis hieronder is telefoon en tablet;
+  op een breed scherm vult de tekening het hele vlak (zie onderaan).
+*/
+.office-room {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 1.6;
+  overflow: hidden;
+  border: 1px solid #997948;
+  border-radius: 10px;
+  background: #142b25;
+}
+
+.office-art { object-fit: fill; }
+
+/* ---- Klikplekken ---- */
+
+.office-spot {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  border-radius: 18%;
+  background: transparent;
+  transition: background .18s, box-shadow .18s;
+}
+
+.office-spot:hover,
+.office-spot:focus-visible,
+.office-room--hints .office-spot {
+  background: radial-gradient(ellipse, #ffe79d12, #ffe79d38);
+  box-shadow: inset 0 0 0 2px #ffdc80, 0 0 18px #ffcd6977;
+}
+
+.office-spot--director   { left: 10%; top: 14%; width: 21%; height: 21%; }
+.office-spot--calculator { left: 3%;  top: 36%; width: 21%; height: 19%; }
+.office-spot--builder    { left: 4%;  top: 58%; width: 24%; height: 28%; }
+.office-spot--finance    { left: 70%; top: 15%; width: 21%; height: 20%; }
+.office-spot--planner    { left: 77%; top: 36%; width: 20%; height: 19%; }
+.office-spot--qa         { left: 71%; top: 58%; width: 24%; height: 28%; }
+.office-spot--table      { left: 38%; top: 36%; width: 24%; height: 32%; border-radius: 50%; }
+.office-spot--books      { left: 0;   top: 10%; width: 6%;  height: 23%; border-radius: 8px; }
+
+.office-spot-hint {
+  position: absolute;
+  z-index: 2;
+  bottom: 4%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 24cqw;
+  padding: 4px 12px;
+  border: 1px solid #e6bf72;
+  border-radius: 8px;
+  color: #f6ebcf;
+  background: #092b23f2;
+  font-size: clamp(11px, 1cqw, 15px);
+  line-height: 1.35;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.office-spot-hint b { display: block; color: #ffe7ae; }
+.office-spot--books .office-spot-hint { left: 0; transform: none; }
+
+.office-spot:hover .office-spot-hint,
+.office-spot:focus-visible .office-spot-hint,
+.office-room--hints .office-spot-hint { opacity: 1; }
+
+/* ---- Naambordjes: dekken de geschilderde bordjes met vaste lampjes af ---- */
+
+.office-plate {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5cqw;
+  height: 3.9%;
+  border: max(1px, .14cqw) solid #c9a15a;
+  border-radius: 99px;
+  color: #f6ebcf;
+  background: linear-gradient(#17372e, #0b211b);
+  font: 500 1.32cqw/1 var(--serif);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.office-plate--director   { left: 15.3%; top: 14.8%; width: 9.1%; }
+.office-plate--calculator { left: 5.2%;  top: 36.5%; width: 9.8%; }
+.office-plate--builder    { left: 8.8%;  top: 58.1%; width: 8.5%; }
+.office-plate--finance    { left: 78.8%; top: 16%;   width: 8.2%; }
+.office-plate--planner    { left: 85.7%; top: 36.5%; width: 8.8%; }
+.office-plate--qa         { left: 82.9%; top: 58.1%; width: 6.9%; }
+
+.office-plate i,
+.office-desk-card i {
+  display: inline-grid;
+  place-items: center;
+  width: 1.25em;
+  height: 1.25em;
+  border-radius: 50%;
+  color: #10231d;
+  background: #b9ae8e;
+  font: 800 .8em/1 system-ui, sans-serif;
+}
+
+.office-lamp--bezig i    { background: #f3cf7c; }
+.office-lamp--klaar i    { background: #8fd49a; }
+.office-lamp--aandacht i { background: #ff9d3c; }
+.office-lamp--vacant i   { color: #d8ccab; background: #4a4a3c; }
+
+.office-plate.office-lamp--aandacht {
+  border-color: #ff9d3c;
+  box-shadow: 0 0 1.2cqw #ff9d3c;
+}
+
+.office-plate.office-lamp--vacant { color: #bdb294; border-color: #7a6a47; }
+
+/* ---- Het bord: echte missie over de geschilderde grafieken ---- */
+
+.office-screen {
+  position: absolute;
+  left: 33.7%;
+  top: 13.6%;
+  width: 32.6%;
+  height: 18.6%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .6cqw;
+  padding: 1cqw 1.8cqw .6cqw;
+  border: 0;
+  color: #f6ebcf;
+  background: radial-gradient(ellipse at 50% 20%, #17483b, #0a2a22);
+  /* Volgt de gebogen bovenrand en de schuine zijkanten van het bord. */
+  clip-path: polygon(0 11%, 12% 6%, 25% 3%, 50% 1%, 75% 3%, 88% 6%, 100% 11%, 97.5% 100%, 85% 95%, 68% 92%, 50% 91%, 32% 92%, 15% 95%, 2.5% 100%);
+  text-align: center;
+}
+
+.office-screen:hover,
+.office-screen:focus-visible,
+.office-room--hints .office-screen { background: radial-gradient(ellipse at 50% 20%, #23604f, #0f382e); }
+
+.office-screen-status {
+  color: #ffdc80;
+  font-size: max(8px, 1cqw);
+  font-weight: 700;
+}
+
+.office-screen-title {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  max-width: 92%;
+  font: 600 1.6cqw/1.2 var(--serif);
+}
+
+.office-screen-phases {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .35cqw 1.1cqw;
+  color: #d8ccab;
+  font-size: 1cqw;
+}
+
+.office-phase i { margin-right: .35em; font-style: normal; }
+.office-phase--klaar i { color: #8fd49a; }
+.office-phase--bezig i { color: #f3cf7c; }
+.office-phase--aandacht { color: #ffb454; font-weight: 700; }
+
+/* ---- Onder de kamer ---- */
+
+.office-error { margin: 10px 0 0; text-align: center; }
+
+.office-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding-top: 10px;
+}
+
+.office-bar > * {
+  padding: 8px 14px;
+  border: 1px solid #977b48;
+  border-radius: 8px;
+  color: var(--text);
+  background: #12342d;
+  font-size: .85rem;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.office-bar > *:hover { border-color: #ffd98e; background: #245146; }
+
+.office-desk-list { display: none; }
+
+/* ---- Zijpaneel ---- */
+
+.office-backdrop {
+  position: fixed;
+  z-index: 40;
+  inset: 0;
+  background: rgba(4, 14, 11, .55);
+}
+
+.office-drawer {
+  position: fixed;
+  z-index: 41;
+  inset: 0 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  width: min(600px, 100%);
+  padding: 22px;
+  border-left: 2px solid #b68b49;
+  background: linear-gradient(145deg, #153f35, #0b241e);
+  box-shadow: -18px 0 60px rgba(0, 0, 0, .45);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity .16s;
+}
+
+.office-drawer--open { visibility: visible; opacity: 1; }
+
+.office-drawer-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 16px;
+}
+
+.office-drawer-header h2 { margin: 0 0 4px; font-size: 1.6rem; }
+.office-drawer-header p { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.45; }
+.office-drawer-close { flex: 0 0 auto; padding: 8px 12px; }
+
+.office-drawer-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 18px;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.office-drawer-body > * { flex: 0 0 auto; margin: 0; }
+.office-drawer-body .panel { padding: 18px; }
+
+/* In een smal paneel staan titel en gegevens van een missie onder elkaar. */
+.office-drawer-body .mission-card { flex-direction: column; gap: 8px; }
+.office-drawer-body .mission-card small { white-space: normal; }
+.office-drawer-body .mev2-card-meta { align-items: flex-start; text-align: left; }
+
+/* De chat vult het paneel en scrollt van binnen. */
+.office-drawer-body > .chat-panel { flex: 1 1 auto; min-height: 0; }
+.office-drawer-body > .chat-panel .chat-log { min-height: 0; max-height: none; }
+
+.office-vacant {
+  padding: 22px;
+  border: 1px dashed #977b48;
+  border-radius: 10px;
+  line-height: 1.55;
+}
+
+/* ---- Telefoon en tablet: de kamer als kop, de bureaus als lijst ---- */
+
+@media (max-width: 900px) {
+  .office-spot { display: none; }
+  .office-bar-hints { display: none; }
+
+  .office-desk-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .office-desk-card {
+    display: grid;
+    gap: 3px;
+    align-content: start;
+    padding: 12px;
+    border: 1px solid #977b48;
+    border-radius: 10px;
+    color: var(--text);
+    background: #12342d;
+    text-align: left;
+  }
+
+  .office-desk-card strong { font-family: var(--serif); font-size: 1.05rem; }
+  .office-desk-card span { color: var(--muted); font-size: .82rem; }
+  .office-desk-card small { color: #ffe7ae; font-size: .78rem; }
+  .office-bar > * { flex: 1 1 45%; text-align: center; }
+  .office-drawer { padding: 14px; }
+  .office-drawer .dm-chat-input-row { flex-wrap: wrap; }
+  .office-drawer .dm-chat-input { flex: 1 1 100%; }
+  .office-drawer .dm-chat-council { margin-right: auto; }
+}
+
+/* ---- Laptop en groter: het kantoor vult alles naast de zijbalk ---- */
+
+@media (min-width: 901px) {
+  .matrix-main:has(.office) { height: 100dvh; min-height: 520px; }
+  .matrix-main:has(.office) .matrix-footer { display: none; }
+  .matrix-main:has(.office) .matrix-topbar { flex: 0 0 auto; }
+
+  .matrix-content-grid:has(.office) {
+    display: grid;
+    flex: 1 1 0;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    min-height: 0;
+    padding: 0;
+  }
+
+  .matrix-workspace:has(.office) {
+    display: grid;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .office, .office-stage { min-width: 0; min-height: 0; height: 100%; }
+  .office-stage { position: relative; }
+
+  .office-view {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    container: office-view / size;
+  }
+
+  /* Alleen zichtbaar op een extreem breed of juist smal venster. */
+  .office-view::before {
+    position: absolute;
+    inset: -40px;
+    background: url("/office/kantoor.webp") center / cover;
+    content: "";
+    filter: blur(22px) brightness(.4);
+  }
+
+  /*
+    De tekening is 1,6 keer zo breed als hoog en een laptopscherm is breder.
+    Hij krijgt daarom de volle breedte, en wat boven en onder uitsteekt valt
+    weg. Nooit uitrekken: dan worden de mensen dik.
+
+    --over is hoeveel hij uitsteekt (positief) of tekortkomt (negatief).
+    Breder dan 2,1 keer de hoogte groeit hij niet verder, want dan zouden
+    bureaus buiten beeld vallen.
+  */
+  .office-room {
+    --w: min(100cqw, 210cqh);
+    --over: calc(var(--w) / 1.6 - 100cqh);
+    position: absolute;
+    top: calc(max(0px, var(--over) * -.5) - var(--crop-top, 0px));
+    left: calc((100cqw - var(--w)) / 2);
+    width: var(--w);
+    border: 0;
+    border-radius: 0;
+  }
+
+  /* Het geschilderde naambord zit in de bovenste 8%. Snijden we weinig weg,
+     dan alleen onderaan; anders verdwijnt het bord in één keer helemaal, zodat
+     er nooit een half bord staat. De zijbalk toont hetzelfde bord. */
+  @container office-view (min-aspect-ratio: 182 / 100) {
+    .office-room {
+      --crop-top: max(calc(var(--w) / 1.6 * .084), calc(var(--over) * .45));
+    }
+  }
+
+  .office-bar {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding: 26px 16px 14px;
+    background: linear-gradient(transparent, rgba(6, 20, 16, .8));
+    pointer-events: none;
+  }
+
+  .office-bar > * { background: #12342df2; pointer-events: auto; }
+
+  .office-error {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    width: max-content;
+    max-width: 80%;
+    margin: 0;
+    padding: 10px 16px;
+    transform: translateX(-50%);
+    border: 1px solid var(--red);
+    border-radius: 8px;
+    background: #2a1512f2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .office-drawer, .office-spot { transition: none; }
+}

@@ -190,7 +190,7 @@
   display: block;
   font-size: 0.8rem;
   font-weight: 500;
-  color: var(--muted, #8fb3a3);
+  color: var(--muted, #c3b894);
   margin-bottom: 4px;
 }
 
@@ -251,13 +251,13 @@
 .mev2-recent-missions h3 {
   font-size: 0.95rem;
   font-weight: 500;
-  color: var(--muted, #8fb3a3);
+  color: var(--muted, #c3b894);
 }
 
 .mev2-recent-missions__title {
   font-size: 0.85rem;
   font-weight: 500;
-  color: var(--muted, #8fb3a3);
+  color: var(--muted, #c3b894);
   text-transform: uppercase;
   letter-spacing: 0.03em;
   margin-bottom: 0.5rem;
@@ -271,7 +271,7 @@
 
 .mev2-recent-missions__item {
   font-size: 0.8rem;
-  color: var(--muted, #8fb3a3);
+  color: var(--muted, #c3b894);
   padding: 0.375rem 0.5rem;
   border-radius: 0.375rem;
   background: transparent;
@@ -485,7 +485,7 @@
 /* De link naar de pull request: het enige element in deze kaart waar je op
    klikt, dus hij hoort er ook uit te zien als een link. */
 .mev2-pr-head a {
-  color: var(--cyan, #66f7c5);
+  color: var(--cyan, #c79d56);
   text-decoration: underline;
   font-weight: 600;
 }
@@ -497,7 +497,7 @@
 }
 
 .mev2-pr-ci--success {
-  color: var(--green, #62edbd);
+  color: var(--green, #8fd49a);
 }
 
 .mev2-pr-ci--failure {
@@ -509,7 +509,7 @@
 .mev2-pr-ci--none,
 .mev2-pr-ci--unknown {
   font-weight: 400;
-  color: var(--muted, #8fb3a3);
+  color: var(--muted, #c3b894);
 }
 
 .mev2-pr-behind {
@@ -523,7 +523,7 @@
   margin: 6px 0;
   padding-left: 18px;
   font-size: 0.72rem;
-  color: var(--muted, #8fb3a3);
+  color: var(--muted, #c3b894);
 }
 
 /* Klein en terzijde: verversen is een hulpmiddel, niet de hoofdactie van dit
@@ -534,18 +534,42 @@
   padding: 3px 10px;
   font-size: 0.7rem;
   background: transparent;
-  border: 1px solid var(--line, rgba(98, 237, 189, .20));
+  border: 1px solid var(--line, rgba(201, 161, 90, .20));
   border-radius: 4px;
-  color: var(--muted, #8fb3a3);
+  color: var(--muted, #c3b894);
   cursor: pointer;
 }
 
 .mev2-pr-refresh:hover:not(:disabled) {
-  color: var(--cyan, #66f7c5);
-  border-color: var(--cyan, #66f7c5);
+  color: var(--cyan, #c79d56);
+  border-color: var(--cyan, #c79d56);
 }
 
 .mev2-pr-refresh:disabled {
   opacity: 0.5;
   cursor: default;
 }
+
+/* ==========================================================================
+   Missievoortgang: binnenruimte en toewijzingen. Dit paneel kreeg eerder
+   nooit een missie door, waardoor deze opmaak ontbrak zonder op te vallen.
+   ========================================================================== */
+
+.mev2-progress { padding-bottom: 14px; }
+.mev2-progress > :not(.matrix-hud-panel-header) { margin: 14px 15px 0; }
+.mev2-progress .matrix-hud-panel-header h3 { font-size: 1rem; }
+.dm-command-grid .mev2-progress { overflow-y: auto; }
+
+.mev2-assignments ul { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+
+.mev2-assignment {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.mev2-assignment-head { display: flex; flex-wrap: wrap; gap: 8px; font-size: .75rem; }
+.mev2-assignment-role { color: var(--cyan); font-weight: 800; text-transform: capitalize; }
+.mev2-assignment-status, .mev2-assignment-kind { color: var(--muted); }
+.mev2-assignment-objective { margin: 8px 0 0; font-size: .85rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.mev2-assignment ul.mev2-assignment-criteria { display: block; margin-top: 8px; padding-left: 18px; list-style: disc; color: var(--muted); font-size: .8rem; line-height: 1.5; }

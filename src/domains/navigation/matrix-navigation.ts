@@ -24,7 +24,9 @@ export interface MatrixPlannedNavigationItem {
 }
 
 export const mainNavigation: MatrixNavigationItem[] = [
-  { label: "Command Center", href: "/dashboard", icon: "◉" },
+  { label: "Kantoor", href: "/dashboard", icon: "⌂" },
+  // De klassieke weergave met drie kolommen, sinds het kantoor de voordeur is.
+  { label: "Command Center", href: "/dashboard/command-center", icon: "◉" },
   { label: "Mission Engine", href: "/dashboard/missions-v2", icon: "⚙" },
   { label: "Knowledge", href: "/dashboard/knowledge", icon: "◇" },
   // Sinds stap 20 een echte pagina. Stond hiervoor in plannedNavigation
