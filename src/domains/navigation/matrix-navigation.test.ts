@@ -10,9 +10,10 @@ import { isActivePath, mainNavigation, plannedNavigation } from "./matrix-naviga
  * uiteenlopen in welke link als "actief" geldt.
  */
 describe("isActivePath", () => {
-  it("markeert Command Center (/dashboard) alleen als exacte match, niet als prefix", () => {
+  it("markeert het Kantoor (/dashboard) alleen als exacte match, niet als prefix", () => {
     expect(isActivePath("/dashboard", "/dashboard")).toBe(true);
     expect(isActivePath("/dashboard/missions-v2", "/dashboard")).toBe(false);
+    expect(isActivePath("/dashboard/command-center", "/dashboard")).toBe(false);
   });
 
   it("markeert overige items als actief zodra het pad ermee begint", () => {

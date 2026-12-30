@@ -100,7 +100,10 @@ export function DirectorChat() {
     if (!field) return;
 
     field.style.height = "auto";
-    field.style.height = `${Math.min(field.scrollHeight, MAX_INPUT_HEIGHT)}px`;
+    // scrollHeight telt de rand niet mee; zonder die paar pixels past één regel
+    // net niet en verschijnt er een schuifbalk in een leeg veld.
+    const border = field.offsetHeight - field.clientHeight;
+    field.style.height = `${Math.min(field.scrollHeight + border, MAX_INPUT_HEIGHT)}px`;
   }, [draft]);
 
   const firstName = user?.displayName?.trim().split(" ")[0] ?? "";
